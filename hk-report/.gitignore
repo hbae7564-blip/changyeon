@@ -1,0 +1,7 @@
+# 투숙객 정보가 들어 있는 원본/결과는 저장소에 올리지 않는다
+out/
+_download/
+*.xlsx
+*.xls
+*.txt
+__pycache__/
