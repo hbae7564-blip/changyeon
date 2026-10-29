@@ -1,0 +1,14 @@
+{
+  "hotelName": "테스트 숙소",
+  "sites": [
+    { "name": "테스트(10점제)", "url": "list-10point.html" },
+    { "name": "테스트(별점 모달)", "url": "modal-stars.html" }
+  ],
+  "negative": {
+    "lowScore10": 6,
+    "maxScoreForKeywordHits": 10,
+    "keywords": ["불친절", "냄새", "아쉬", "최악", "머리카락", "소음", "불편", "좁", "낡", "별로", "한참 기다", "환불", "벌레", "dirty", "noisy", "smell"]
+  },
+  "maxExpandRounds": 10,
+  "expandWaitMs": 600
+}

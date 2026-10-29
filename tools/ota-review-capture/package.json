@@ -1,0 +1,17 @@
+{
+  "name": "ota-review-capture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OTA 사이트 부정 리뷰를 화면 그대로 캡쳐해 PDF로 묶는 도구",
+  "main": "capture.js",
+  "scripts": {
+    "start": "node capture.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

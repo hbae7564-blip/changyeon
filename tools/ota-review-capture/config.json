@@ -1,0 +1,70 @@
+{
+  "hotelName": "센트럴세븐 바이 권 서면",
+  "sites": [
+    {
+      "name": "여기어때",
+      "url": "https://www.yeogi.com/domestic-accommodations/6871",
+      "note": "숙소 이름이 '센트럴세븐호텔 by kwon 부산서면'이 맞는지 확인하세요."
+    },
+    {
+      "name": "야놀자",
+      "url": "https://www.google.com/search?q=site:yanolja.com+센트럴세븐호텔+by+kwon+부산서면",
+      "note": "구글 검색 결과에서 야놀자 호텔 페이지를 눌러 들어가세요."
+    },
+    {
+      "name": "아고다",
+      "url": "https://www.google.com/search?q=site:agoda.com+Central+Seven+Hotel+by+Kwon+Busan+Seomyeon",
+      "note": "구글 검색 결과에서 아고다 호텔 페이지를 눌러 들어가세요."
+    },
+    {
+      "name": "부킹닷컴",
+      "url": "https://www.google.com/search?q=site:booking.com+Central+Seven+Hotel+by+Kwon+Busan+Seomyeon",
+      "note": "구글 검색 결과에서 부킹닷컴 호텔 페이지로 들어간 뒤 '후기 모두 보기'를 누르세요."
+    },
+    {
+      "name": "트립닷컴",
+      "url": "https://www.google.com/search?q=site:trip.com+Central+Seven+Hotel+by+Kwon+Busan+Seomyeon",
+      "note": "구글 검색 결과에서 트립닷컴 호텔 페이지를 눌러 들어가세요."
+    },
+    {
+      "name": "익스피디아",
+      "url": "https://www.expedia.co.kr/Busan-Hotels-Busan-Central-7-Hotel.h4672750.Hotel-Information",
+      "note": "숙소 이름이 'Central Seven Hotel by Kwon Busan Seomyeon'이 맞는지 확인하세요."
+    },
+    {
+      "name": "호텔스닷컴",
+      "url": "https://kr.hotels.com/ho394672/",
+      "note": "숙소 이름이 'Central Seven Hotel by Kwon Busan Seomyeon'이 맞는지 확인하세요."
+    },
+    {
+      "name": "네이버 (선택)",
+      "url": "https://search.naver.com/search.naver?query=센트럴세븐호텔+by+kwon+부산서면",
+      "note": "OTA는 아니지만 방문자 리뷰를 함께 모으려면 리뷰 탭을 여세요. 필요 없으면 n."
+    },
+    {
+      "name": "구글 (선택)",
+      "url": "https://www.google.com/search?q=센트럴세븐호텔+by+kwon+부산서면+리뷰",
+      "note": "OTA는 아니지만 구글 리뷰를 함께 모으려면 리뷰 창을 여세요. 필요 없으면 n."
+    }
+  ],
+  "negative": {
+    "lowScore10": 6,
+    "maxScoreForKeywordHits": 10,
+    "keywords": [
+      "불친절", "무례", "불쾌", "짜증", "화가 나", "최악", "실망", "별로", "비추", "다신", "다시는", "엉망", "엉터리",
+      "불만", "불편", "아쉬", "아쉽", "실수", "누락",
+      "더럽", "더러", "지저분", "불결", "비위생", "냄새", "악취", "담배", "퀴퀴", "꿉꿉", "눅눅", "곰팡",
+      "벌레", "바퀴", "머리카락", "털이", "얼룩", "먼지",
+      "소음", "시끄", "방음이 안", "방음 안", "방음이 약", "층간", "벽이 얇",
+      "고장", "망가", "작동이 안", "안 나와", "안나와", "찬물", "미지근", "수압이 약", "수압이 낮",
+      "좁", "작아", "작았", "낡", "노후", "오래된", "추웠", "춥", "더웠", "덥", "습해",
+      "환불", "비싸", "오래 기다", "한참 기다",
+      "dirty", "filthy", "smell", "stink", "noisy", "noise", "loud", "rude", "unfriendly", "unhelpful",
+      "broken", "worst", "terrible", "horrible", "awful", "poor", "disappoint", "cockroach", "bug", "mold", "mould",
+      "stain", "uncomfortable", "cramped", "tiny", "outdated", "run-down", "cold water", "refund", "never again",
+      "not clean", "overpriced", "bad"
+    ]
+  },
+  "maxExpandRounds": 40,
+  "expandWaitMs": 1500
+}

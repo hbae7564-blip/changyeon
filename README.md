@@ -20,6 +20,12 @@
 
 에이전트 4개, 스킬 5개 구성입니다.
 
+그 밖에 하네스와 별개인 업무 도구:
+
+| 경로 | 설명 |
+|------|------|
+| `tools/ota-review-capture/` | 센트럴세븐 바이 권 서면 OTA 부정 리뷰를 캡쳐해 PDF로 묶는 도구 (`리뷰캡쳐.bat` 실행) |
+
 ## 관련 저장소
 
 - 사이트: https://github.com/changyeon4277/changyeon4277.github.io
