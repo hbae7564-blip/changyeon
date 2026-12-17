@@ -5,9 +5,13 @@
 객실 리스트는 PMS 객실상황표 캡처(9F~16F, 13F 없음)에서 옮겨 적은 실제 번호이며
 ROOMS_RAW 이외에서 객실번호를 만들어 내지 않는다. 객실이 바뀌면 ROOMS_RAW만 고쳐서 다시 실행.
 
-    python3 build_checklist.py [출력경로.xlsx]
+    python3 build_checklist.py [출력경로.xlsx] [점검결과.json]
+
+두 번째 인자(선택)로 scan_results.json을 주면 스캔한 점검 결과(○/×/△)를 층별 시트에 미리 입력한다.
+형식: {"1001": {"cells": {"G": "불량", ...}, "note": "불량 및 특이사항 메모"}, ...}  (생략한 칸은 기본값 유지)
 """
 import sys
+import json
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.formatting.rule import CellIsRule, FormulaRule
@@ -19,6 +23,10 @@ from openpyxl.worksheet.hyperlink import Hyperlink
 from openpyxl.comments import Comment
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "센트럴세븐호텔_객실시설점검표.xlsx"
+SCAN = {}
+if len(sys.argv) > 2:
+    with open(sys.argv[2], encoding="utf-8") as _f:
+        SCAN = json.load(_f)
 
 # ─────────────────────────────────────────────────────────────
 # 1. 객실 리스트 (PMS 객실상황표 기준 / "객실번호 타입")
@@ -334,13 +342,20 @@ def build_floor(ws, floor):
         put(ws, f"A{r}", floor, F(10), None, CENTER, BORDER)
         put(ws, f"B{r}", room, F(11, True), None, CENTER, BORDER, "@")
         put(ws, f"C{r}", typ, F(10, typ in ("D2A", "DBA"), "C00000" if typ in ("D2A", "DBA") else "000000"), None, CENTER, BORDER)
+        scan = SCAN.get(room, {})
+        if scan.get("note"):  # 메모 길이에 맞춰 행 높이 확대 (Y열 한 줄 약 16자)
+            ws.row_dimensions[r].height = max(21, 14 * -(-len(scan["note"]) // 16) + 4)
         for col in CHECK_COLS:
             val = "미점검" if applicable(col, typ) else "해당 없음"
+            if col in scan.get("cells", {}):
+                assert val != "해당 없음", f"{room} {col}: 해당 없음 칸에 결과 입력"
+                assert scan["cells"][col] in STATES, (room, col)
+                val = scan["cells"][col]
             put(ws, f"{col}{r}", val, F(9, col in FAN_COLS), None, CENTER, BORDER)
         rng = f"{FIRST_CHECK}{r}:{LAST_CHECK}{r}"
         put(ws, f"X{r}", f'=IF({H_BAD}{r}>0,"불량",IF({H_REP}{r}>0,"보수 필요",IF({H_UNC}{r}>0,"미점검","정상")))',
             F(10, True), None, CENTER, BORDER)
-        put(ws, f"Y{r}", None, F(10), None, LEFT, BORDER)
+        put(ws, f"Y{r}", scan.get("note"), F(10), None, LEFT, BORDER)
         put(ws, f"Z{r}", None, F(10), INPUT_FILL, CENTER, BORDER, "yyyy-mm-dd")
         put(ws, f"AA{r}", None, F(10), INPUT_FILL, CENTER, BORDER, "yyyy-mm-dd")
         put(ws, f"AB{r}", None, F(10), None, CENTER, BORDER)
@@ -352,7 +367,9 @@ def build_floor(ws, floor):
         # 보조 수식
         ws[f"{H_BAD}{r}"] = f'=COUNTIF({rng},"불량")'
         ws[f"{H_REP}{r}"] = f'=COUNTIF({rng},"보수 필요")'
-        ws[f"{H_UNC}{r}"] = f'=COUNTIF({rng},"미점검")+COUNTBLANK({rng})'
+        # 환풍기 작동이 '불량'이면 흡입력·소음은 측정 불가 → 미점검이어도 미점검 건수에서 제외(현장 기록 관행 반영)
+        ws[f"{H_UNC}{r}"] = (f'=COUNTIF({rng},"미점검")+COUNTBLANK({rng})'
+                             f'-IF(Q{r}="불량",COUNTIF(R{r}:S{r},"미점검")+COUNTBLANK(R{r}:S{r}),0)')
         ws[f"{H_APP}{r}"] = f'=COLUMNS({rng})-COUNTIF({rng},"해당 없음")'
         ws[f"{H_ISS}{r}"] = f'=IF(OR({H_BAD}{r}+{H_REP}{r}>0,Z{r}<>""),1,0)'
         ws[f"{H_FAN}{r}"] = f'=IF(COUNTIF(Q{r}:S{r},"불량")+COUNTIF(Q{r}:S{r},"보수 필요")>0,1,0)'
@@ -364,7 +381,7 @@ def build_floor(ws, floor):
             for c in CHECK_COLS)
         ws[f"{H_TXT}{r}"] = "=" + parts
         ws[f"{H_TXT2}{r}"] = f'=IF({H_TXT}{r}="","",LEFT({H_TXT}{r},LEN({H_TXT}{r})-2))'
-        ws[f"{H_FUNC}{r}"] = f'=IF(COUNTIF(Q{r}:S{r},"미점검")+COUNTBLANK(Q{r}:S{r})>0,1,0)'
+        ws[f"{H_FUNC}{r}"] = f'=IF(Q{r}="불량",0,IF(COUNTIF(Q{r}:S{r},"미점검")+COUNTBLANK(Q{r}:S{r})>0,1,0))'
         ws[f"{H_FBAD}{r}"] = f'=IF(COUNTIF(Q{r}:S{r},"불량")>0,1,0)'
         # 환풍기 블록 외곽선(굵은 주황)
         for col in FAN_COLS:
@@ -391,7 +408,7 @@ def build_floor(ws, floor):
     ws.add_data_validation(dd)
 
     # 열 너비 / 틀 고정 / 필터 / 숨김
-    widths = {"A": 5, "B": 8, "C": 7, "X": 10, "Y": 28, "Z": 11, "AA": 11, "AB": 10, "AC": 11, "AD": 9, "AE": 11}
+    widths = {"A": 5, "B": 8, "C": 7, "X": 10, "Y": 34, "Z": 11, "AA": 11, "AB": 10, "AC": 11, "AD": 9, "AE": 11}
     for col in CHECK_COLS:
         widths[col] = 10
     for col, w in widths.items():
@@ -534,7 +551,7 @@ fan_cols_def = [
     ("점검일", 12, "Y", "d", "c"),
 ]
 fr_, lr_, lc_ = build_ledger(
-    ws_fan, "③ 환풍기 불량 집중관리대장 (★최우선 점검 항목)", "C55A11", 60, "J", fan_kpis, fan_cols_def,
+    ws_fan, "③ 환풍기 불량 집중관리대장 (★최우선 점검 항목)", "C55A11", TOTAL, "J", fan_kpis, fan_cols_def,
     "※ 환풍기 작동·흡입력·소음 중 '불량' 또는 '보수 필요'가 있는 객실을 ② 층별 점검표에서 자동 집계합니다. 입력·수정은 ② 층별 점검표에서 하세요.",
     fan_cols=("E", "F", "G"))
 finish_ledger(ws_fan, fr_, lr_, lc_, ["E", "F", "G", "K"], "L")
@@ -891,7 +908,7 @@ def build_std(ws):
     # 5. 산식
     put(ws, "A51", "5. 자동 집계 산식", F(12, True))
     formulas = [
-        ("점검 완료 객실", "해당 객실의 모든 적용 항목이 '미점검'이 아닌 객실 (해당 없음 제외)."),
+        ("점검 완료 객실", "해당 객실의 모든 적용 항목이 '미점검'이 아닌 객실 (해당 없음 제외). 단, 환풍기 작동이 '불량'이면 흡입력·소음은 측정할 수 없으므로 비워 두어도 완료로 봅니다."),
         ("점검률", "점검 완료 객실 ÷ 객실 수."),
         ("불량 객실 / 불량률", "불량 항목이 1개 이상인 객실 / 불량 객실 ÷ 점검 착수 객실(1개 항목이라도 점검된 객실)."),
         ("조치 대상 객실", "불량·보수 필요 항목이 있거나 '보수 요청일'이 입력된 객실 (조치 후 항목을 정상으로 바꿔도 이력 유지)."),
