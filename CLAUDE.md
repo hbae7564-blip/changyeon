@@ -10,3 +10,4 @@
 | 2026-09-22 | 초기 구성 (site-manager, bot-developer, deploy-ops 3개 에이전트 + changyeon-ops 오케스트레이터) | 전체 | 노트북 백업 불가 → 프로젝트를 이 폴더로 이전, 하네스로 운영 체계 구축 |
 | 2026-09-22 | 전체 백업 실행 (3개 저장소 동기화 확인 + changyeon 저장소를 하네스 설정 백업소로 확정) | changyeon 저장소 | 사용자 요청 "백업해줘 전부" |
 | 2026-09-22 | qa-reviewer 에이전트 + changyeon-qa 스킬 추가, changyeon-ops에 점진적 QA 단계 삽입 | agents/qa-reviewer.md, skills/changyeon-qa, skills/changyeon-ops | 사용자 요청 "하네스 엔지니어링" — QA/검증 에이전트 추가 |
+| 2026-12-22 | Understand-Anything 플러그인(MIT, 코드베이스 지식그래프 분석) 등록 | .claude/settings.json | 사용자 요청 "코드/프로젝트 전체 분석 도구를 오픈소스로 적용" |
