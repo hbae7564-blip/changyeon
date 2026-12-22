@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>사주 만세력</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>사주 만세력</h1><span>인터넷 없이 이 파일 하나로 작동합니다 · 1900–2100년</span></header>
+
+  <form id="form" class="card noprint" autocomplete="off" novalidate>
+    <h2>생년월일 입력</h2>
+    <div class="grid g2 keep">
+      <div><label class="f" for="name">이름 (선택)</label><input type="text" id="name" maxlength="20" placeholder="예: 홍길동"></div>
+      <div><label class="f">성별</label>
+        <div class="seg" role="radiogroup" aria-label="성별">
+          <label><input type="radio" name="gender" value="M" checked><span>남</span></label>
+          <label><input type="radio" name="gender" value="F"><span>여</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div><label class="f">달력</label>
+        <div class="row">
+          <div class="seg" style="min-width:150px">
+            <label><input type="radio" name="cal" value="solar" checked><span>양력</span></label>
+            <label><input type="radio" name="cal" value="lunar"><span>음력</span></label>
+          </div>
+          <label class="chk" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달</label>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div><label class="f" for="y">연</label><input type="number" id="y" inputmode="numeric" min="1900" max="2100" placeholder="1990"></div>
+        <div><label class="f" for="m">월</label><input type="number" id="m" inputmode="numeric" min="1" max="12" placeholder="5"></div>
+        <div><label class="f" for="d">일</label><input type="number" id="d" inputmode="numeric" min="1" max="31" placeholder="15"></div>
+      </div>
+      <div class="grid g3">
+        <div><label class="f" for="h">시 (0~23)</label><input type="number" id="h" inputmode="numeric" min="0" max="23" placeholder="14"></div>
+        <div><label class="f" for="mi">분</label><input type="number" id="mi" inputmode="numeric" min="0" max="59" placeholder="30"></div>
+        <div style="display:flex;align-items:flex-end"><label class="chk" style="padding-bottom:10px"><input type="checkbox" id="notime"> 시간 모름</label></div>
+      </div>
+      <div><label class="f" for="city">출생지</label><select id="city"></select></div>
+    </div>
+    <details class="adv">
+      <summary>고급 설정 (시간 보정·자시 처리)</summary>
+      <div class="grid g2" style="margin-top:10px">
+        <div><label class="f" for="timeMode">시간 보정</label>
+          <select id="timeMode">
+            <option value="lmt">출생지 경도로 보정 (정밀)</option>
+            <option value="kst30">동경 127.5° 기준 −30분 (통용)</option>
+            <option value="none">보정 없음 (시계 시각 그대로)</option>
+          </select></div>
+        <div><label class="f" for="dayChange">자시(23:00~) 처리</label>
+          <select id="dayChange">
+            <option value="midnight">자정(00시)에 날짜 변경 — 야자시</option>
+            <option value="zi23">23시에 날짜 변경 — 조자시</option>
+          </select></div>
+      </div>
+      <p class="hint">절기(연·월주)는 보정과 상관없이 실제 순간(절입 시각)으로 판단하고, 일주·시주만 보정된 시각을 씁니다. 서머타임·옛 표준시(1954~61년 +8:30 등)는 자동 반영됩니다.</p>
+    </details>
+    <div id="err" class="err" style="display:none" role="alert"></div>
+    <div class="btns">
+      <button type="submit" class="primary">사주 보기</button>
+      <button type="button" id="btnReset">지우기</button>
+    </div>
+  </form>
+
+  <div id="result" style="display:none"></div>
+
+  <section class="card noprint">
+    <h2>저장한 명식</h2>
+    <ul id="saved" class="saved"></ul>
+    <div class="btns">
+      <button type="button" class="small" id="btnExport">내보내기 (파일)</button>
+      <button type="button" class="small" id="btnImport">가져오기</button>
+      <input type="file" id="fileImport" accept="application/json,.json" style="display:none">
+    </div>
+    <p class="hint">저장 내용은 이 기기의 브라우저에만 남습니다. 기기를 바꿀 때는 ‘내보내기’로 만든 파일을 카톡으로 보내고, 새 기기에서 ‘가져오기’를 누르세요.</p>
+  </section>
+
+  <p class="foot">
+    ※ 절기·음력은 천문 계산으로 만든 표를 내장했으며, 한국 표준시(1908년 이후 변경 이력 포함)로 처리합니다. 음력은 한국 기준이라 중국 달력과 하루 다른 달이 있습니다.
+    <br>※ 오행 분포는 천간 4자·지지 4자(본기)를 센 값이며 지장간은 제외합니다. 해석은 참고용입니다.
+  </p>
+</div>
+<div class="toast" id="toast"></div>
+<script>/*__DATA__*/</script>
+<script>/*__CORE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

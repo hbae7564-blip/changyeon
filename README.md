@@ -1,7 +1,7 @@
 # changyeon — 창연명리 하네스 설정 백업
 
 이 저장소는 창연명리 프로젝트를 운영하는 **Claude Code 하네스 설정**의 백업처입니다.
-사이트나 챗봇의 실제 소스코드는 여기 없습니다 (아래 저장소 참고).
+사이트나 챗봇의 실제 소스코드는 여기 없습니다 (아래 저장소 참고). 예외로 `apps/saju/` 에 사주 만세력 앱이 들어 있습니다.
 
 ## 무엇이 들어있나
 
@@ -18,6 +18,7 @@
 | `.claude/skills/render-deploy-ops/` | Render 배포·백업 점검 절차 |
 | `.claude/skills/changyeon-qa/` | 수정 직후 회귀 테스트·정합성 검증 절차 |
 | `.claude/settings.json` | 외부 플러그인 등록 (Understand-Anything: 코드 전체 분석 도구) |
+| `apps/saju/` | 사주 만세력 앱 (HTML 한 파일, 카톡 전송용 `apps/saju/dist/saju-app.html`) — 자세한 설명은 `apps/saju/README.md` |
 
 에이전트 4개, 스킬 5개 구성입니다.
 
