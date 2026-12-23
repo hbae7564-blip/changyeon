@@ -6,7 +6,7 @@
 const S = require('./saju-core.js');
 const a = process.argv.slice(2);
 if (a.length < 3 || a.includes('-h') || a.includes('--help')) {
-  console.error('사용법: node src/cli.js YYYY-MM-DD HH:MM|- M|F [--lunar] [--leap] [--city 서울] [--time-mode lmt|kst30|none] [--day-change midnight|zi23] [--name 이름]');
+  console.error('사용법: node src/cli.js YYYY-MM-DD HH:MM|- M|F [--lunar] [--leap] [--city 서울] [--time-mode lmt|kst30|none] [--day-change midnight|zi23] [--name 이름] [--now YYYY-MM-DD]');
   process.exit(a.length < 3 ? 2 : 0);
 }
 const opt = (k, def) => { const i = a.indexOf(k); return i >= 0 && a[i + 1] ? a[i + 1] : def; };
@@ -16,7 +16,7 @@ const [hh, mi] = hasTime ? a[1].split(':').map(Number) : [null, 0];
 const r = S.calc({
   name: opt('--name', ''), year: y, month: m, day: d, hour: hh, minute: mi, gender: a[2].toUpperCase(),
   calendar: a.includes('--lunar') ? 'lunar' : 'solar', leap: a.includes('--leap'),
-  city: opt('--city', '서울'), timeMode: opt('--time-mode', 'lmt'), dayChange: opt('--day-change', 'midnight')
+  now: opt('--now', undefined), city: opt('--city', '서울'), timeMode: opt('--time-mode', 'lmt'), dayChange: opt('--day-change', 'midnight')
 });
 console.log(JSON.stringify(r, null, 2));
 process.exit(r.error ? 1 : 0);

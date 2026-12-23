@@ -68,6 +68,9 @@ r.pillars.day.textHj   // '庚辰'
 | 경로 | 설명 |
 |------|------|
 | `dist/saju-app.html` | **카톡으로 보내는 파일** (아래 소스를 합친 결과물) |
+| `dist/saju-app-for-ai.zip` | 다른 AI에게 참조용으로 넘기는 묶음 (`python3 -I tools/make_zip.py` 로 다시 생성) |
+| `AI_HANDOFF.md` | 다른 AI가 읽는 설계 명세 (API, 계산 규칙, 데이터 형식, 한계) |
+| `examples/` | 입력별 실제 출력 JSON 예시 |
 | `src/saju-core.js` | 계산 엔진 |
 | `src/data.js` | 절기·음력·시간대 표 (자동 생성, 직접 수정 금지) |
 | `src/app.js`, `style.css`, `index.template.html` | 화면 |
