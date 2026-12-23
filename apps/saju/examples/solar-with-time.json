@@ -1,0 +1,516 @@
+{
+  "input": {
+    "name": "예시1",
+    "gender": "M",
+    "calendar": "solar",
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "leap": false,
+    "hour": 14,
+    "minute": 30,
+    "city": "서울",
+    "timeMode": "lmt",
+    "dayChange": "midnight"
+  },
+  "solar": {
+    "year": 1990,
+    "month": 5,
+    "day": 15,
+    "text": "1990-05-15"
+  },
+  "lunar": {
+    "year": 1990,
+    "month": 4,
+    "day": 21,
+    "leap": false,
+    "monthLen": 29
+  },
+  "corrected": {
+    "text": "1990-05-15 13:57",
+    "correctionMinutes": -32,
+    "utcOffsetHours": 9,
+    "longitude": 126.98
+  },
+  "pillars": {
+    "year": {
+      "stem": 6,
+      "branch": 6,
+      "stemKo": "경",
+      "branchKo": "오",
+      "stemHj": "庚",
+      "branchHj": "午",
+      "stemEl": "금",
+      "branchEl": "화",
+      "stemYang": true,
+      "branchYang": true,
+      "stemGod": "비견",
+      "branchGod": "정관",
+      "hidden": [
+        {
+          "stem": "병",
+          "stemHj": "丙",
+          "el": "화",
+          "days": 10,
+          "god": "편관"
+        },
+        {
+          "stem": "기",
+          "stemHj": "己",
+          "el": "토",
+          "days": 9,
+          "god": "정인"
+        },
+        {
+          "stem": "정",
+          "stemHj": "丁",
+          "el": "화",
+          "days": 11,
+          "god": "정관"
+        }
+      ],
+      "stage": "목욕",
+      "text": "경오",
+      "textHj": "庚午"
+    },
+    "month": {
+      "stem": 7,
+      "branch": 5,
+      "stemKo": "신",
+      "branchKo": "사",
+      "stemHj": "辛",
+      "branchHj": "巳",
+      "stemEl": "금",
+      "branchEl": "화",
+      "stemYang": false,
+      "branchYang": false,
+      "stemGod": "겁재",
+      "branchGod": "편관",
+      "hidden": [
+        {
+          "stem": "무",
+          "stemHj": "戊",
+          "el": "토",
+          "days": 7,
+          "god": "편인"
+        },
+        {
+          "stem": "경",
+          "stemHj": "庚",
+          "el": "금",
+          "days": 7,
+          "god": "비견"
+        },
+        {
+          "stem": "병",
+          "stemHj": "丙",
+          "el": "화",
+          "days": 16,
+          "god": "편관"
+        }
+      ],
+      "stage": "장생",
+      "text": "신사",
+      "textHj": "辛巳"
+    },
+    "day": {
+      "stem": 6,
+      "branch": 4,
+      "stemKo": "경",
+      "branchKo": "진",
+      "stemHj": "庚",
+      "branchHj": "辰",
+      "stemEl": "금",
+      "branchEl": "토",
+      "stemYang": true,
+      "branchYang": true,
+      "stemGod": "일간",
+      "branchGod": "편인",
+      "hidden": [
+        {
+          "stem": "을",
+          "stemHj": "乙",
+          "el": "목",
+          "days": 9,
+          "god": "정재"
+        },
+        {
+          "stem": "계",
+          "stemHj": "癸",
+          "el": "수",
+          "days": 3,
+          "god": "상관"
+        },
+        {
+          "stem": "무",
+          "stemHj": "戊",
+          "el": "토",
+          "days": 18,
+          "god": "편인"
+        }
+      ],
+      "stage": "양",
+      "text": "경진",
+      "textHj": "庚辰"
+    },
+    "hour": {
+      "stem": 9,
+      "branch": 7,
+      "stemKo": "계",
+      "branchKo": "미",
+      "stemHj": "癸",
+      "branchHj": "未",
+      "stemEl": "수",
+      "branchEl": "토",
+      "stemYang": false,
+      "branchYang": false,
+      "stemGod": "상관",
+      "branchGod": "정인",
+      "hidden": [
+        {
+          "stem": "정",
+          "stemHj": "丁",
+          "el": "화",
+          "days": 9,
+          "god": "정관"
+        },
+        {
+          "stem": "을",
+          "stemHj": "乙",
+          "el": "목",
+          "days": 3,
+          "god": "정재"
+        },
+        {
+          "stem": "기",
+          "stemHj": "己",
+          "el": "토",
+          "days": 18,
+          "god": "정인"
+        }
+      ],
+      "stage": "관대",
+      "text": "계미",
+      "textHj": "癸未"
+    }
+  },
+  "dayStem": {
+    "stem": "경",
+    "stemHj": "庚",
+    "el": "금",
+    "yang": true
+  },
+  "elements": [
+    {
+      "name": "목",
+      "count": 0
+    },
+    {
+      "name": "화",
+      "count": 2
+    },
+    {
+      "name": "토",
+      "count": 2
+    },
+    {
+      "name": "금",
+      "count": 3
+    },
+    {
+      "name": "수",
+      "count": 1
+    }
+  ],
+  "kong": [
+    "신(申)",
+    "유(酉)"
+  ],
+  "term": {
+    "current": "입하",
+    "currentUtc": "1990-05-05T18:36:00.000Z",
+    "next": "망종",
+    "nextUtc": "1990-06-05T22:46:00.000Z"
+  },
+  "daeun": {
+    "forward": true,
+    "startNumber": 7,
+    "startText": "7년 2개월 26일",
+    "startDate": "1997-08-10",
+    "list": [
+      {
+        "order": 1,
+        "age": 7,
+        "ageEnd": 16,
+        "year": 1997,
+        "stemKo": "임",
+        "branchKo": "오",
+        "textHj": "壬午",
+        "text": "임오",
+        "stemGod": "식신",
+        "branchGod": "정관",
+        "stage": "목욕",
+        "stemEl": "수",
+        "branchEl": "화"
+      },
+      {
+        "order": 2,
+        "age": 17,
+        "ageEnd": 26,
+        "year": 2007,
+        "stemKo": "계",
+        "branchKo": "미",
+        "textHj": "癸未",
+        "text": "계미",
+        "stemGod": "상관",
+        "branchGod": "정인",
+        "stage": "관대",
+        "stemEl": "수",
+        "branchEl": "토"
+      },
+      {
+        "order": 3,
+        "age": 27,
+        "ageEnd": 36,
+        "year": 2017,
+        "stemKo": "갑",
+        "branchKo": "신",
+        "textHj": "甲申",
+        "text": "갑신",
+        "stemGod": "편재",
+        "branchGod": "비견",
+        "stage": "건록",
+        "stemEl": "목",
+        "branchEl": "금"
+      },
+      {
+        "order": 4,
+        "age": 37,
+        "ageEnd": 46,
+        "year": 2027,
+        "stemKo": "을",
+        "branchKo": "유",
+        "textHj": "乙酉",
+        "text": "을유",
+        "stemGod": "정재",
+        "branchGod": "겁재",
+        "stage": "제왕",
+        "stemEl": "목",
+        "branchEl": "금"
+      },
+      {
+        "order": 5,
+        "age": 47,
+        "ageEnd": 56,
+        "year": 2037,
+        "stemKo": "병",
+        "branchKo": "술",
+        "textHj": "丙戌",
+        "text": "병술",
+        "stemGod": "편관",
+        "branchGod": "편인",
+        "stage": "쇠",
+        "stemEl": "화",
+        "branchEl": "토"
+      },
+      {
+        "order": 6,
+        "age": 57,
+        "ageEnd": 66,
+        "year": 2047,
+        "stemKo": "정",
+        "branchKo": "해",
+        "textHj": "丁亥",
+        "text": "정해",
+        "stemGod": "정관",
+        "branchGod": "식신",
+        "stage": "병",
+        "stemEl": "화",
+        "branchEl": "수"
+      },
+      {
+        "order": 7,
+        "age": 67,
+        "ageEnd": 76,
+        "year": 2057,
+        "stemKo": "무",
+        "branchKo": "자",
+        "textHj": "戊子",
+        "text": "무자",
+        "stemGod": "편인",
+        "branchGod": "상관",
+        "stage": "사",
+        "stemEl": "토",
+        "branchEl": "수"
+      },
+      {
+        "order": 8,
+        "age": 77,
+        "ageEnd": 86,
+        "year": 2067,
+        "stemKo": "기",
+        "branchKo": "축",
+        "textHj": "己丑",
+        "text": "기축",
+        "stemGod": "정인",
+        "branchGod": "정인",
+        "stage": "묘",
+        "stemEl": "토",
+        "branchEl": "토"
+      },
+      {
+        "order": 9,
+        "age": 87,
+        "ageEnd": 96,
+        "year": 2077,
+        "stemKo": "경",
+        "branchKo": "인",
+        "textHj": "庚寅",
+        "text": "경인",
+        "stemGod": "비견",
+        "branchGod": "편재",
+        "stage": "절",
+        "stemEl": "금",
+        "branchEl": "목"
+      },
+      {
+        "order": 10,
+        "age": 97,
+        "ageEnd": 106,
+        "year": 2087,
+        "stemKo": "신",
+        "branchKo": "묘",
+        "textHj": "辛卯",
+        "text": "신묘",
+        "stemGod": "겁재",
+        "branchGod": "정재",
+        "stage": "태",
+        "stemEl": "금",
+        "branchEl": "목"
+      }
+    ]
+  },
+  "seun": [
+    {
+      "year": 2025,
+      "age": 36,
+      "text": "을사",
+      "textHj": "乙巳",
+      "stemGod": "정재",
+      "branchGod": "편관",
+      "stage": "장생",
+      "stemEl": "목",
+      "branchEl": "화"
+    },
+    {
+      "year": 2026,
+      "age": 37,
+      "text": "병오",
+      "textHj": "丙午",
+      "stemGod": "편관",
+      "branchGod": "정관",
+      "stage": "목욕",
+      "stemEl": "화",
+      "branchEl": "화"
+    },
+    {
+      "year": 2027,
+      "age": 38,
+      "text": "정미",
+      "textHj": "丁未",
+      "stemGod": "정관",
+      "branchGod": "정인",
+      "stage": "관대",
+      "stemEl": "화",
+      "branchEl": "토"
+    },
+    {
+      "year": 2028,
+      "age": 39,
+      "text": "무신",
+      "textHj": "戊申",
+      "stemGod": "편인",
+      "branchGod": "비견",
+      "stage": "건록",
+      "stemEl": "토",
+      "branchEl": "금"
+    },
+    {
+      "year": 2029,
+      "age": 40,
+      "text": "기유",
+      "textHj": "己酉",
+      "stemGod": "정인",
+      "branchGod": "겁재",
+      "stage": "제왕",
+      "stemEl": "토",
+      "branchEl": "금"
+    },
+    {
+      "year": 2030,
+      "age": 41,
+      "text": "경술",
+      "textHj": "庚戌",
+      "stemGod": "비견",
+      "branchGod": "편인",
+      "stage": "쇠",
+      "stemEl": "금",
+      "branchEl": "토"
+    },
+    {
+      "year": 2031,
+      "age": 42,
+      "text": "신해",
+      "textHj": "辛亥",
+      "stemGod": "겁재",
+      "branchGod": "식신",
+      "stage": "병",
+      "stemEl": "금",
+      "branchEl": "수"
+    },
+    {
+      "year": 2032,
+      "age": 43,
+      "text": "임자",
+      "textHj": "壬子",
+      "stemGod": "식신",
+      "branchGod": "상관",
+      "stage": "사",
+      "stemEl": "수",
+      "branchEl": "수"
+    },
+    {
+      "year": 2033,
+      "age": 44,
+      "text": "계축",
+      "textHj": "癸丑",
+      "stemGod": "상관",
+      "branchGod": "정인",
+      "stage": "묘",
+      "stemEl": "수",
+      "branchEl": "토"
+    },
+    {
+      "year": 2034,
+      "age": 45,
+      "text": "갑인",
+      "textHj": "甲寅",
+      "stemGod": "편재",
+      "branchGod": "편재",
+      "stage": "절",
+      "stemEl": "목",
+      "branchEl": "목"
+    },
+    {
+      "year": 2035,
+      "age": 46,
+      "text": "을묘",
+      "textHj": "乙卯",
+      "stemGod": "정재",
+      "branchGod": "정재",
+      "stage": "태",
+      "stemEl": "목",
+      "branchEl": "목"
+    }
+  ]
+}
